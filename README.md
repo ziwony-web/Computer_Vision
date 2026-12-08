@@ -4,6 +4,12 @@ Computer Vision course project. We compare four anomaly detection models (PatchC
 on the metal_nut and screw categories of MVTec AD. All models are trained on normal images only. We evaluate detection,
 localization, efficiency, and robustness to Gaussian noise and brightness changes.
 
+## My contribution — Jiwon Kang (강지원)
+
+- **Dataset preparation.** I organized the `metal_nut` and `screw` subsets of MVTec AD and checked the 815 images and 212 defect masks. I kept all 540 normal training images and split each category’s official test set by normal/defective label (seed 42), giving all four models the same 83 validation images and 192 held-out test images. [Split CSV](01_data/processed/split.csv)
+- **Image and mask preprocessing.** I built the shared PyTorch loader to produce 256 × 256 RGB images and binary masks. I used bilinear interpolation for images and nearest-neighbor interpolation for masks, then checked image–mask alignment with overlays and verified that every defect mask retained defect pixels after resizing. [Data loader](02_preprocessing/mvtec_loader.py) · [Preprocessing notebook](02_preprocessing/MVTec_AD_Preprocessing.ipynb)
+- **Robustness test data.** I generated three versions of each held-out test image using Gaussian noise (σ = 10), reduced brightness (×0.7), and increased brightness (×1.3). I indexed the 576 variants alongside their originals so the team could compare each condition using the same defect masks. [Robustness index](01_data/processed/robustness_index.csv)
+
 ## 1. Repository structure
 
 | Folder | Content |
